@@ -1,7 +1,7 @@
 //Скрипт «Создать сноски или комментарии из абзацев, помеченных маркерами»
 //Автор Sclex
 
-var notesFromSelectedParagraphs_versionNum="7.5";
+var notesFromSelectedParagraphs_versionNum="7.8";
 
 function Run() {
  var dialogWidth="700px";
