@@ -1,7 +1,7 @@
 <html>
 <head>
  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
- <!-- version 4.3 -->
+ <!-- version 4.4 -->
  <meta http-equiv="MSThemeCompatible" content="yes">
  <style>
   body, input{font-family:Tahoma; font-size:16px;margin:2px;}
@@ -621,8 +621,10 @@
     '     if (!srchResult) return;'+
 //    '     alert("Присваивание pos номер 1.");'+
     '     myPos=srchResult.index;'+
+    '     if (upperIndex1) '+
+    '      myPos=htmlStr10.substr(0,myPos).replace(removeAllTagsRegExp,"").length;'+
 //    '     alert("myPos: "+myPos);'+
-    '     var strBeginning=htmlStr10.substr(0,myPos).replace(removeAllTagsRegExp,"");'+
+    '     var strBeginning=htmlStr10.substr(0,myPos);'+
 //    '     alert("Присваивание pos номер 2.\\n\\nstrBeginning:"+strBeginning+"\\n\\nmakeEntities(strBeginning):"+makeEntities(strBeginning));'+
     '     if (upperIndex1)'+
     '      myPos=strBeginning.length;'+
@@ -1058,6 +1060,10 @@
      myWin.refMarkerRegExp=/\*/g;
      myWin.interpretAsRegExp=true;
     }
+    if (document.getElementById("radio7").checked) {
+     myWin.refMarkerRegExp=/#+/g;
+     myWin.interpretAsRegExp=true;
+    }
     myWin.upperIndex1=false;
     if (document.getElementById("radio6").checked) {
      upperIndex1=true;
@@ -1106,7 +1112,7 @@
    var coll={};
    dialogWidth="700px";
    dialogHeight="640px";
-   var msgWindow = window.open("Создать сноски из выделенных абзацев - показ текстов сносок.htm",null,"height="+dialogHeight+",width="+dialogWidth+",status=no,toolbar=no,menubar=no,location=no,scrollbars=yes,resizable=yes");
+   var msgWindow = window.open("Создать сноски или комментарии из выделенных абзацев - показ текстов сносок.htm",null,"height="+dialogHeight+",width="+dialogWidth+",status=no,toolbar=no,menubar=no,location=no,scrollbars=yes,resizable=yes");
    if (myWin.document.body.style.fontFamily)
     msgWindow.document.body.style.fontFamily=myWin.document.body.style.fontFamily;
    if (myWin.document.body.style.fontSize)
@@ -1140,7 +1146,8 @@
  <label for="radio3"><input type=radio id="radio3" name="noteSign" value="3"> вида [~1~]</label>
  <label for="radio4"><input type=radio id="radio4" name="noteSign" value="4"> вида {~1~}</label>
  <label for="radio5"><input type=radio id="radio5" name="noteSign" value="5"> * (одна звездочка)</label><br>
- <label for="radio6"><input type=radio id="radio6" name="noteSign" value="6 "checked> число надстрочным текстом</label><br>
+ <label for="radio6"><input type=radio id="radio6" name="noteSign" value="6 "checked> число надстрочным текстом</label>
+ <label for="radio7"><input type=radio id="radio7" name="noteSign" value="7"> вида #</label><br>
  <label for="radio20"><input type=radio id="radio20" name="noteSign" value="20">задать свой:</label>
  <div style="padding-left:30px; padding-right:0; padding-top:0; padding-bottom:0;">
   <input type=text style="width:600px;" id=refMarkerStr value="[*]" onfocus="getElementById('radio20').checked=true;"><br>
