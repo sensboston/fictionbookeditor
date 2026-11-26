@@ -1,7 +1,7 @@
 <html>
 <head>
  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
- <!-- version 4.5 -->
+ <!-- version 4.7 -->
  <meta http-equiv="MSThemeCompatible" content="yes">
  <style>
   body, input{font-family:Tahoma; font-size:16px;margin:2px;}
@@ -66,7 +66,7 @@
     ' }');
    myWin.eval(
     ' function unmakeEntities(s) {'+
-    '  return s.replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/&shy;/gi,String.fromCharCode(173).replace(/&nbsp;/gi,nbspChar).replace(/&amp;/gi,"&"));'+
+    '  return s.replace(/&nbsp;/gi,nbspChar).replace(/&shy;/gi,String.fromCharCode(173)).replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/&amp;/gi,"&");'+
     ' }');
    myWin.eval(
     ' function unsupReferences(p) {'+

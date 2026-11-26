@@ -1,7 +1,7 @@
 <html>
 <head>
  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
- <!-- version 4.2 -->
+ <!-- version 4.3 -->
  <meta http-equiv="MSThemeCompatible" content="yes">
  <style>
   body, input{font-family:Tahoma; font-size:16px;margin:2px;}
@@ -74,7 +74,7 @@
     ' }');
    myWin.eval(
     ' function unmakeEntities(s) {'+
-    '  return s.replace(/&shy;/gi,String.fromCharCode(173)).replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/&amp;/gi,"&").replace(/&nbsp;/gi,nbspChar);'+
+    '  return s.replace(/&nbsp;/gi,nbspChar).replace(/&shy;/gi,String.fromCharCode(173)).replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/&amp;/gi,"&");'+
     ' }');
    myWin.eval(
     ' function unsupReferences(p) {'+
@@ -274,6 +274,7 @@
     '}');
    myWin.eval(
     ' function removeSymbolsBeyondTags(str,beginIndex,howManySymbolsToRemove,substrToInsert) {'+
+//    '  alert("На входе в removeSymbolsBeyondTags.\\n\\nstr:\\n"+str+"\\n\\nbeginIndex: "+beginIndex+"\\n\\nsubstrToInsert:"+substrToInsert);'+
     '  var i=0;'+
     '  var removedSymbolsCnt=0;'+
     '  var insideTag=false;'+
@@ -615,6 +616,7 @@
 //    '    alert("Искать будем вот по чем:\\n\\n"+pInnerHTML.replace(removeAllTagsRegExp,""));'+
     '    var checkResult=true;'+
     '    while (checkResult) {'+
+//    '     alert("htmlStr10:\\n\\n"+htmlStr10);'+
     '     srchResult=refMarkerRegExp.exec(htmlStr10);'+
     '     if (!srchResult) return;'+
 //    '     alert("Присваивание pos номер 1.");'+
